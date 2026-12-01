@@ -91,6 +91,11 @@ Suggested pages:
 3. Geographic performance: revenue and orders by country.
 4. Customer analysis: RFM distribution and repeat-customer behaviour.
 
+## Automated run on GitHub
+A GitHub Actions workflow is included at `.github/workflows/analyze.yml`. It runs the download and analysis scripts on relevant pushes to `main` and can also be started manually from the **Actions** tab using **Run workflow**. When successful, it uploads `outputs/` and `data/processed/` as the `retail-analysis-results` artifact for 14 days.
+
+If the workflow fails, open **Actions → Run retail analysis → failed job** and inspect the step logs. Common causes include a temporary upstream dataset outage or a changed source workbook schema.
+
 ## Reporting results honestly
 Only add metrics to a resume after running the pipeline and reviewing the generated outputs. Suggested resume wording after verification:
 
