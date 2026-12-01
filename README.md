@@ -96,6 +96,15 @@ A GitHub Actions workflow is included at `.github/workflows/analyze.yml`. It run
 
 If the workflow fails, open **Actions → Run retail analysis → failed job** and inspect the step logs. Common causes include a temporary upstream dataset outage or a changed source workbook schema.
 
+
+## Verified analysis results
+
+The GitHub Actions run completed successfully on 1 December 2026. The generated outputs were retrieved and checked. Under the documented cleaning rules, the analysis retained **397,884** of **541,909** source invoice lines and calculated **£8,911,407.90** revenue, **18,532** distinct invoices, **4,338** customers and **£480.87** average order value.
+
+Additional checks found that **2,845 of 4,338 customers (65.58%)** placed more than one invoice in the retained data, and the United Kingdom contributed **82.01%** of retained revenue. These are descriptive results from this historical dataset, not current market estimates.
+
+See [verified findings](reports/VERIFIED_FINDINGS.md) for the full cleaning impact, interpretation notes, dashboard recommendations and product-data caveat. The highest-revenue product row has 80,995 units but only one invoice, so validate it before drawing product-strategy conclusions.
+
 ## Reporting results honestly
 Only add metrics to a resume after running the pipeline and reviewing the generated outputs. Suggested resume wording after verification:
 
